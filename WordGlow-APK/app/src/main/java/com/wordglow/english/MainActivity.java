@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private boolean ttsReady = false;
+    private boolean ttsWarned = false;
     private String pendingText = null;
     private float pendingRate = 0.85f;
 
@@ -29,7 +30,6 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setStatusBarColor(0xFF4A90E2);
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         web = new WebView(this);
         setContentView(web);
@@ -61,37 +61,88 @@ public class MainActivity extends Activity {
             tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
                 @Override
                 public void onInit(int status) {
-                    if (status == TextToSpeech.SUCCESS) {
+                    if (status == TextToSpeech.SUCCESS && tts != null) {
                         int r = tts.setLanguage(Locale.US);
                         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
-                            tts.setLanguage(Locale.ENGLISH);
-                            new Bridge().toast("未检测到英文语音包，可在手机「设置 - 文字转语音」中下载英语语音");
+                            r = tts.setLanguage(Locale.ENGLISH);
                         }
-                        ttsReady = true;
-                        if (pendingText != null) {
-                            String t = pendingText;
-                            float rate = pendingRate;
-                            pendingText = null;
-                            doSpeak(t, rate);
+                        if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                            ttsReady = false;
+                            try { tts.shutdown(); } catch (Exception ignored) {}
+                            tts = null;
+                            warnTTS("未检测到英文语音包，请到「设置 - 文字转语音」下载英语语音");
+                        } else {
+                            ttsReady = true;
+                            if (pendingText != null) {
+                                String t = pendingText;
+                                float rate = pendingRate;
+                                pendingText = null;
+                                doSpeak(t, rate);
+                            }
                         }
+                    } else {
+                        ttsReady = false;
+                        try { if (tts != null) tts.shutdown(); } catch (Exception ignored) {}
+                        tts = null;
+                        warnTTS("语音引擎初始化失败，请检查系统「文字转语音」设置");
                     }
                 }
             });
         } catch (Exception e) {
+            tts = null;
             ttsReady = false;
+            warnTTS("当前设备无法启动语音朗读");
         }
     }
 
+    private void warnTTS(final String msg) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (!ttsWarned) {
+                    ttsWarned = true;
+                    Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                }
+                String t = pendingText;
+                float rate = pendingRate;
+                pendingText = null;
+                if (t != null) fallbackSpeak(t, rate);
+            }
+        });
+    }
+
+    private void fallbackSpeak(final String text, final float rate) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    String js = "window.__wgFallbackSpeak && window.__wgFallbackSpeak("
+                            + org.json.JSONObject.quote(text) + "," + rate + ")";
+                    web.evaluateJavascript(js, null);
+                } catch (Exception ignored) {
+                }
+            }
+        });
+    }
+
     private void doSpeak(final String text, final float rate) {
-        if (tts == null || !ttsReady) return;
+        if (tts == null || !ttsReady) {
+            fallbackSpeak(text, rate);
+            return;
+        }
         try {
-            tts.setSpeechRate(Math.max(0.5f, Math.min(1.3f, rate)));
+            float r = Math.max(0.4f, Math.min(1.3f, rate));
+            tts.setSpeechRate(r);
             tts.setPitch(1.0f);
             String id = UUID.randomUUID().toString();
             android.os.Bundle b = new android.os.Bundle();
             b.putString(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, id);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, b, id);
+            int res = tts.speak(text, TextToSpeech.QUEUE_FLUSH, b, id);
+            if (res != TextToSpeech.SUCCESS) {
+                fallbackSpeak(text, r);
+            }
         } catch (Exception e) {
+            fallbackSpeak(text, rate);
         }
     }
 
@@ -101,11 +152,13 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
+                    float r = (float) (Double.isNaN(rate) ? 0.85 : rate);
                     if (ttsReady) {
-                        doSpeak(text, (float) rate);
+                        doSpeak(text, r);
                     } else {
                         pendingText = text;
-                        pendingRate = (float) rate;
+                        pendingRate = r;
+                        fallbackSpeak(text, r);
                         initTTS();
                     }
                 }
@@ -143,6 +196,27 @@ public class MainActivity extends Activity {
                 @Override
                 public void run() {
                     Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openTtsSettings() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        android.content.Intent i = new android.content.Intent("com.android.settings.TTS_SETTINGS");
+                        i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(i);
+                    } catch (Exception e) {
+                        try {
+                            android.content.Intent i = new android.content.Intent(android.provider.Settings.ACTION_SETTINGS);
+                            Toast.makeText(MainActivity.this, "请在系统设置中打开「文字转语音」下载英语语音", Toast.LENGTH_LONG).show();
+                            startActivity(i);
+                        } catch (Exception ignored) {
+                        }
+                    }
                 }
             });
         }

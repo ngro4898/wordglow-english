@@ -143,6 +143,13 @@
         <div class="setting-label"><b>自动发音</b><small>翻到新单词时自动朗读</small></div>
         <button class="switch on" id="autoSpeakSwitch" onclick="toggleAutoSpeak()"></button>
       </div>
+      <div class="setting-row">
+        <div class="setting-label"><b>语音朗读检测</b><small>没声音时先试听，再检查英文语音包</small></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn-ghost" style="padding:8px 11px;font-size:12px" onclick="speakText('Hello, welcome to WordGlow.')">🔊 试听</button>
+          <button class="btn-ghost" style="padding:8px 11px;font-size:12px" onclick="openTtsSettings()">⚙️ 语音设置</button>
+        </div>
+      </div>
     </div>
 
     <div class="section-title">🏅 徽章墙</div>

@@ -129,25 +129,46 @@ function go(tab) {
 }
 
 /* ---------- 发音 ---------- */
+function __wgSpeakLocal(text, rate) {
+  try {
+    if (!window.speechSynthesis) return false;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = Math.max(0.4, Math.min(1.3, rate || 0.85));
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+window.__wgFallbackSpeak = __wgSpeakLocal;
+
 function speakText(text, slow) {
   if (!text) return;
-  var rate = (S.rate || GRADE_DATA[S.grade || 3].rate) * (slow ? 0.72 : 1);
-  rate = Math.max(0.5, Math.min(1.3, rate));
+  var base = S.rate || GRADE_DATA[S.grade || 3].rate || 0.85;
+  var rate = base * (slow ? 0.62 : 1);
+  if (!isFinite(rate) || rate <= 0) rate = 0.85;
+  rate = Math.max(0.4, Math.min(1.3, rate));
+  var ev = window.event;
+  var btn = ev && (ev.currentTarget || (ev.target && ev.target.closest && ev.target.closest("button")));
+  if (btn && btn.classList) {
+    btn.classList.add("speaking");
+    setTimeout(function () { btn.classList.remove("speaking"); }, 450);
+  }
   if (window.AndroidBridge && AndroidBridge.speak) {
     AndroidBridge.speak(text, rate);
     return;
   }
-  try {
-    if (!window.speechSynthesis) { toast("当前设备暂不支持语音朗读"); return; }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
-  } catch (e) { toast("朗读失败，请检查系统语音设置"); }
+  if (!__wgSpeakLocal(text, rate)) toast("当前设备暂不支持语音朗读，请检查系统文字转语音设置");
 }
 function buzz(ms) {
   if (window.AndroidBridge && AndroidBridge.vibrate) AndroidBridge.vibrate(ms || 30);
+}
+function openTtsSettings() {
+  if (window.AndroidBridge && AndroidBridge.openTtsSettings) {
+    AndroidBridge.openTtsSettings();
+  } else {
+    toast("请在手机「设置 - 文字转语音」中下载英语语音包");
+  }
 }
 
 /* ---------- 徽章 ---------- */
