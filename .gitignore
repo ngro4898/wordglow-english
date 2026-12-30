@@ -1,0 +1,7 @@
+.codebuddy/
+WordGlow-APK/build/
+WordGlow-iOS/build/
+WordGlow-iOS/Payload/
+WordGlow-iOS/WordGlow.ipa
+*.zip
+.DS_Store

@@ -1,0 +1,246 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+    objects = {
+
+/* Begin PBXBuildFile section */
+        BDEE43852AC94A2BB8D7DAE5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B25F1558EE0849E39386CAE8 /* AppDelegate.swift */; };
+        E718BE4504AE4E5A9F2B02B4 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A266BB02F94425A1B88A1B /* ViewController.swift */; };
+        0EA6815DE05445A891E0CC5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53D2A99CEBE44C7491A1082E /* Assets.xcassets */; };
+        F6F5A0CACDED4636A846DC94 /* WebAssets in Resources */ = {isa = PBXBuildFile; fileRef = 10419D38E132462887CB6309 /* WebAssets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+        B25F1558EE0849E39386CAE8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+        F1A266BB02F94425A1B88A1B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+        AE2B5C7876014B22956981E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        53D2A99CEBE44C7491A1082E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+        10419D38E132462887CB6309 /* WebAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebAssets; sourceTree = "<group>"; };
+        11E90C93752E4F2F8B693D1E /* WordGlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WordGlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+        27DDAF594AF4407CA9958D10 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+        32DFFDC6432E46EDB4073524 = {
+            isa = PBXGroup;
+            children = (
+                C84AD974C0834D3283EE5836 /* WordGlow */,
+                17D584523D1846949EBF9C45 /* Products */,
+            );
+            sourceTree = "<group>";
+        };
+        17D584523D1846949EBF9C45 /* Products */ = {
+            isa = PBXGroup;
+            children = (
+                11E90C93752E4F2F8B693D1E /* WordGlow.app */,
+            );
+            name = Products;
+            sourceTree = "<group>";
+        };
+        C84AD974C0834D3283EE5836 /* WordGlow */ = {
+            isa = PBXGroup;
+            children = (
+                B25F1558EE0849E39386CAE8 /* AppDelegate.swift */,
+                F1A266BB02F94425A1B88A1B /* ViewController.swift */,
+                AE2B5C7876014B22956981E3 /* Info.plist */,
+                53D2A99CEBE44C7491A1082E /* Assets.xcassets */,
+                10419D38E132462887CB6309 /* WebAssets */,
+            );
+            path = WordGlow;
+            sourceTree = "<group>";
+        };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+        0C4AFEB1BDCE48C99B323F82 /* WordGlow */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 8AE40E17DE7E4E11B0ABA1AB /* Build configuration list for PBXNativeTarget "WordGlow" */;
+            buildPhases = (
+                D7A97431D2864477A357054F /* Sources */,
+                27DDAF594AF4407CA9958D10 /* Frameworks */,
+                D07872E0A4C749D3983C9F84 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = WordGlow;
+            productName = WordGlow;
+            productReference = 11E90C93752E4F2F8B693D1E /* WordGlow.app */;
+            productType = "com.apple.product-type.application";
+        };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+        D65085C3A5D54C52BD5F850A /* Project object */ = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastSwiftUpdateCheck = 1540;
+                LastUpgradeCheck = 1540;
+                TargetAttributes = {
+                    0C4AFEB1BDCE48C99B323F82 = {
+                        CreatedOnToolsVersion = 15.4;
+                    };
+                };
+            };
+            buildConfigurationList = AF75C6028666448E8EB489C4 /* Build configuration list for PBXProject "WordGlow" */;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = zh_CN;
+            hasScannedForEncodings = 0;
+            knownRegions = (
+                zh_CN,
+                en,
+                Base,
+            );
+            mainGroup = 32DFFDC6432E46EDB4073524;
+            productRefGroup = 17D584523D1846949EBF9C45 /* Products */;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                0C4AFEB1BDCE48C99B323F82 /* WordGlow */,
+            );
+        };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+        D07872E0A4C749D3983C9F84 /* Resources */ = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                0EA6815DE05445A891E0CC5F /* Assets.xcassets in Resources */,
+                F6F5A0CACDED4636A846DC94 /* WebAssets in Resources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+        D7A97431D2864477A357054F /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                BDEE43852AC94A2BB8D7DAE5 /* AppDelegate.swift in Sources */,
+                E718BE4504AE4E5A9F2B02B4 /* ViewController.swift in Sources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+        F5052F26B47F432D92F8976A /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_NO_COMMON_BLOCKS = YES;
+                GCC_OPTIMIZATION_LEVEL = 0;
+                GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+                IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+                MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+                ONLY_ACTIVE_ARCH = YES;
+                SDKROOT = iphoneos;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        91290FB218374324B083BCE7 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                ENABLE_NS_ASSERTIONS = NO;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_NO_COMMON_BLOCKS = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+                MTL_ENABLE_DEBUG_INFO = NO;
+                SDKROOT = iphoneos;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        E148D0F41AB84600BBDFF390 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = WordGlow/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = com.wordglow.english;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        ACB83276F80240A981B36CF7 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = WordGlow/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = com.wordglow.english;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+        8AE40E17DE7E4E11B0ABA1AB /* Build configuration list for PBXNativeTarget "WordGlow" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                E148D0F41AB84600BBDFF390 /* Debug */,
+                ACB83276F80240A981B36CF7 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        AF75C6028666448E8EB489C4 /* Build configuration list for PBXProject "WordGlow" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                F5052F26B47F432D92F8976A /* Debug */,
+                91290FB218374324B083BCE7 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+/* End XCConfigurationList section */
+    };
+    rootObject = D65085C3A5D54C52BD5F850A /* Project object */;
+}
