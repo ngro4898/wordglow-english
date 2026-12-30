@@ -1,0 +1,13 @@
+{
+  "name": "词光英语 · 小学1-6年级",
+  "short_name": "词光英语",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F8FC",
+  "theme_color": "#4A90E2",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

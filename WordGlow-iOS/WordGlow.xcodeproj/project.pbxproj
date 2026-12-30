@@ -193,7 +193,6 @@
                 INFOPLIST_FILE = WordGlow/Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 14.0;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-                CODE_SIGN_ENTITLEMENTS = WordGlow/Entitlements.plist;
                 PRODUCT_BUNDLE_IDENTIFIER = com.wordglow.english;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SWIFT_EMIT_LOC_STRINGS = YES;
@@ -212,7 +211,6 @@
                 INFOPLIST_FILE = WordGlow/Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 14.0;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-                CODE_SIGN_ENTITLEMENTS = WordGlow/Entitlements.plist;
                 PRODUCT_BUNDLE_IDENTIFIER = com.wordglow.english;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SWIFT_EMIT_LOC_STRINGS = YES;
