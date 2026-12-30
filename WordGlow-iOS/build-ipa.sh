@@ -15,7 +15,7 @@ xcodebuild -project WordGlow.xcodeproj -scheme WordGlow \
 
 echo "[2/3] ad-hoc 签名..."
 APP="build/Build/Products/Release-iphoneos/WordGlow.app"
-codesign --force --deep --sign - "$APP"
+codesign --force --deep --sign - --entitlements WordGlow/Entitlements.plist "$APP"
 rm -rf Payload WordGlow.ipa
 mkdir -p Payload
 cp -R "$APP" Payload/

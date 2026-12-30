@@ -16,6 +16,28 @@ final class ViewController: UIViewController, WKScriptMessageHandler {
         let content = WKUserContentController()
         content.add(self, name: "AndroidBridge")
 
+        // 注入 JS 桥接，让与 Android 共用的 app.js 在 iOS 上也能调用原生 TTS / 震动 / 持久化
+        let bridge = WKUserScript(
+            source: """
+            (function(){
+              function call(method, args){
+                try { window.webkit.messageHandlers.AndroidBridge.postMessage([method].concat(args || [])); } catch(e) {}
+              }
+              window.AndroidBridge = {
+                speak: function(t, r){ call('speak', [String(t || ''), Number(r || 0.85)]); },
+                vibrate: function(ms){ call('vibrate', []); },
+                saveData: function(k, v){ call('saveData', [String(k), String(v)]); },
+                loadData: function(k){ return ''; },
+                toast: function(m){ call('toast', [String(m || '')]); },
+                exitApp: function(){}
+              };
+            })();
+            """,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        )
+        content.addUserScript(bridge)
+
         // 从 UserDefaults 预载学习进度，避免 WKWebView file:// 下 localStorage 被清理
         let saved = UserDefaults.standard.string(forKey: "wg_v1_english_state") ?? ""
         let preload = WKUserScript(
@@ -39,9 +61,16 @@ final class ViewController: UIViewController, WKScriptMessageHandler {
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
 
-        if let dir = Bundle.main.url(forResource: "WebAssets", withExtension: nil) {
+        let dir = Bundle.main.url(forResource: "WebAssets", withExtension: nil)
+            ?? Bundle.main.resourceURL?.appendingPathComponent("WebAssets")
+        if let dir = dir {
             let index = dir.appendingPathComponent("index.html")
-            webView.loadFileURL(index, allowingReadAccessTo: dir)
+            if FileManager.default.fileExists(atPath: index.path) {
+                webView.loadFileURL(index, allowingReadAccessTo: dir)
+            } else {
+                let html = "<html><body style='font-family:-apple-system;padding:24px'>资源缺失，请重新安装</body></html>"
+                webView.loadHTMLString(html, baseURL: nil)
+            }
         }
     }
 
@@ -52,14 +81,16 @@ final class ViewController: UIViewController, WKScriptMessageHandler {
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        guard let args = message.body as? [Any], let method = args[0] as? String else { return }
+        guard let args = message.body as? [Any], !args.isEmpty, let method = args[0] as? String else { return }
         switch method {
         case "speak":
             guard args.count >= 2, let text = args[1] as? String else { return }
             let rate = args.count >= 3 ? (args[2] as? Double ?? 0.85) : 0.85
             speak(text, rate: rate)
         case "vibrate":
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            DispatchQueue.main.async {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
         case "saveData":
             if args.count >= 3, let key = args[1] as? String, let value = args[2] as? String {
                 UserDefaults.standard.set(value, forKey: key)
